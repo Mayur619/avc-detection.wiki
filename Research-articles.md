@@ -1,4 +1,4 @@
-Welcome to the avc-detection wiki!
+
 1. **Title**: Deep Learning Driven Visual Path Prediction From a Single Image
 
    **Authors**: Siyu Huang ; Xi Li  ; Zhongfei Zhang ; Zhouzhou He ; Fei Wu ; Wei Liu ; Jinhui Tang ; Yueting Zhuang
