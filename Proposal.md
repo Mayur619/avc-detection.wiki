@@ -13,6 +13,8 @@ As per the [x-coordinate, y-coordinate, height, width] estimated by object detec
 ## Section 3.4:Path projection
 Path projection algorithm takes the immediate image and passes it on to Spatial Matching Network(SMN) and Estimation Orientation Network(EON). SMN predicts  reward map which essentially signifies and indicates reachable areas for the object of interest and EON estimates the orientation of the object to predict all path in that direction. The backbone model used by both of these networks will be [AlexNet](https://en.wikipedia.org/wiki/AlexNet). We plan to leverage and modify following two datasets by manually augmenting necessary paths to it. 
 
+![](https://user-images.githubusercontent.com/25664250/96183508-d21ab080-0eeb-11eb-9161-84dbf4d98ff9.jpg)
+
 1. [Kit-ipf-Software and Datasets](http://www.ipf.kit.edu/english/code.php) 
 2. [Trajectory forecasting benchmark dataset](http://trajnet.stanford.edu/)
 
