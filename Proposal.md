@@ -11,19 +11,22 @@ The algorithm that we are proposing for collision detection follows a two-phase 
 As per the [x-coordinate, y-coordinate, height, width] estimated by object detection framework, bounding box will be drawn on the image with the help of OpenCV. Furthermore, on the top of bounding box, we will have a label predicting species of animal. Furthermore, these bounding box coordinates will be used by path projection algorithm to estimate orientation and reward map for the object.
 
 ## Section 3.4:Path projection
-Path projection algorithm takes the immediate image and passes it on to Spatial Matching Network(SMN) and Estimation Orientation Network(EON). SMN predicts  reward map which essentially signifies and indicates reachable areas for the object of interest and EON estimates the orientation of the object to predict all path in that direction. The backbone model used by both of these networks will be [AlexNet](https://en.wikipedia.org/wiki/AlexNet). We plan to leverage and modify following two datasets by manually augmenting necessary paths to it. 
+Path projection algorithm takes the immediate image and passes it on to Spatial Matching Network(SMN) and Estimation Orientation Network(EON). SMN predicts  reward map which essentially signifies and indicates reachable areas for the object of interest and EON estimates the orientation of the object to predict all path in that direction. The backbone model used by both of these networks will be [AlexNet](https://en.wikipedia.org/wiki/AlexNet).  Following image indicates the expected output for path projection.
 
-![](https://user-images.githubusercontent.com/25664250/96183508-d21ab080-0eeb-11eb-9161-84dbf4d98ff9.jpg)
+![](https://user-images.githubusercontent.com/25664250/96183663-0d1ce400-0eec-11eb-89b8-d88770c7e6bf.jpg)
+
+
+We plan to leverage and modify following two datasets by manually augmenting necessary paths to it.
 
 1. [Kit-ipf-Software and Datasets](http://www.ipf.kit.edu/english/code.php) 
 2. [Trajectory forecasting benchmark dataset](http://trajnet.stanford.edu/)
 
 
-We might expect reduced performance in terms of accuracy as these datasets belong to pedestrian path projection whereas we are trying to adapt them for animal trajectory projection. Only the most probable n paths for the animal will be projected on the image because if we project more paths, it might be unclear as there might be multiple overlapping and intersecting paths. For that matter we are still considering transformer neural network for trajectory projection in case where the dataset can not be modified to be used by SMN and EON.
+We might expect reduced performance in terms of accuracy as these datasets belong to pedestrian path projection whereas we are trying to adapt them for animal trajectory projection. Only the most probable n paths for the animal will be projected on the image because if we project more paths, it might be unclear as there might be multiple overlapping and intersecting paths. For that matter, we are still considering the transformer neural network for trajectory projection in case where the dataset can not be modified to be used by SMN and EON.
 
 
 
 ## Section 3.4: Visualization
-Bounding box coordinates from object detection are normalized and need to be scaled relative to the height and width of the image. Scaled co-ordinates are plotted on the image with [OpenCV Toolkit](https://docs.opencv.org/2.4/doc/tutorials/introduction/android_binary_package/android_dev_intro.html). ImageProc class of the OpenCV toolkit is really helpful here in performing some of the essential image transformation operations such as resizing with resize() and drawing bounding boxes with boundingRect(). This is accomplished with the help of the Canvas object which renders OverlayView. Furthermore, path projection will be indicated with either a set of points with fitLine() or a curve moving from the object of interest towards the targeted point in the image with polylines() method. 
+In this phase, we are essentially combining the output of Object detection and Path projection to visualize it on the top of input image. Bounding box coordinates from object detection are normalized and need to be scaled relative to the height and width of the image. Scaled co-ordinates are plotted on the image with [OpenCV Toolkit](https://docs.opencv.org/2.4/doc/tutorials/introduction/android_binary_package/android_dev_intro.html). ImageProc class of the OpenCV toolkit is really helpful here in performing some of the essential image transformation operations such as resizing with resize() and drawing bounding boxes with boundingRect(). This is accomplished with the help of the Canvas object which renders OverlayView. Furthermore, path projection will be indicated with either a set of points with fitLine() or a curve moving from the object of interest towards the targeted point in the image with polylines() method. 
 
 # Section 4:GUI Interface
