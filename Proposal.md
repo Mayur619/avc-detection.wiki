@@ -38,17 +38,6 @@ YOLO defines the object detection problem as a regression problem and proposes t
 ![YOLO](https://user-images.githubusercontent.com/26719418/96219943-b4c20280-0f3c-11eb-8591-e5925aa4c825.png)
 
 
-#### **MobileNet-SSD**
-
-***Single Shot Multibox Detector (SSD)*** is based upon the use of the feed-forward convolutional neural networks for generating bounding boxes of different fixed-size and then providing scores on the basis of the presence of object class instances in the bounding boxes. The SSD network consists of VGG16 as a base network that is used for high-quality image classification, followed by an auxiliary structure for the purpose of detection. The key features of the auxiliary structure are Multi-scale feature map for detection, Convolutional predictors for detection, Default box, and aspect ratio.
-
-***MobileNets*** models are used for various mobile and embedded vision applications. The model is based on depth-wise separable convolutions. The depth-wise separable convolutions perform factorization over standard convolution to divide them into depth-wise convolutions and a 1 × 1 point-wise convolution. The depth-wise convolution applies a single filter to each input channel, while the point-wise convolution consisting of a 1 × 1 convolution combines the output of the depth-wise convolution.
-
-***MobileNet-SSD***, in this Object Detection Framework, the SSD and MobileNet are combined to provide better real-time object detection. In
-this framework, the VGG16 based network is replaced with a fast and accurate MobileNet base network. The MobileNet-SSD is initially trained on the COCO dataset and then fine-tuned on the VOC0712 dataset to achieve an accuracy of 72.7 mAP.
-
-![MobileNetSSD](https://user-images.githubusercontent.com/26719418/96220009-d0c5a400-0f3c-11eb-993c-d0bdbc3bb907.png)
-
 ## Section 3.3: Intermediate image generation
 As per the [x-coordinate, y-coordinate, height, width] estimated by object detection framework, bounding box will be drawn on the image with the help of OpenCV. Furthermore, on the top of bounding box, we will have a label predicting species of animal. Furthermore, these bounding box coordinates will be used by path projection algorithm to estimate orientation and reward map for the object.
 
