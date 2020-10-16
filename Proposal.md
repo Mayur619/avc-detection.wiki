@@ -26,7 +26,11 @@ We might expect reduced performance in terms of accuracy as these datasets belon
 
 
 
-## Section 3.4: Visualization
+## Section 3.5: Visualization
 In this phase, we are essentially combining the output of Object detection and Path projection to visualize it on the top of input image. Bounding box coordinates from object detection are normalized and need to be scaled relative to the height and width of the image. Scaled co-ordinates are plotted on the image with [OpenCV Toolkit](https://docs.opencv.org/2.4/doc/tutorials/introduction/android_binary_package/android_dev_intro.html). ImageProc class of the OpenCV toolkit is really helpful here in performing some of the essential image transformation operations such as resizing with resize() and drawing bounding boxes with boundingRect(). This is accomplished with the help of the Canvas object which renders OverlayView. Furthermore, path projection will be indicated with either a set of points with fitLine() or a curve moving from the object of interest towards the targeted point in the image with polylines() method. 
 
 # Section 4:GUI Interface
+
+## Sign In Page
+
+https://user-images.githubusercontent.com/38041438/96207134-50dd1100-0f1f-11eb-9d70-160259116eac.jpg
