@@ -34,6 +34,7 @@ The algorithm that we are proposing for collision detection follows a two-phase 
 ## Section 3.2: Object detection framework
 #### **YOLO**:
 YOLO defines the object detection problem as a regression problem and proposes to spatially separate the bounding boxes and the associated class probabilities. Using a single convolutional neural network, YOLO predicts the class and class probabilities directly from full images in one evaluation. YOLO base network runs at 45 fps with no batch processing on a GPU, hence rendering it more suitable for real-time applications using CNNs. YOLO outperforms the Fast R-CNN; it makes less than half the number of background errors. YOLO is quite applicable to new and unexpected inputs due to its highly generalizable representation of the object. However, the tradeoff in YOLO is that of speed versus accuracy: good speed is achieved by lowering the accuracy levels.
+
 We are going to use the YOLO object detection technique. Below image is the output of the YOLO technique. It will able to detect medium and large size objects in the frame.
 
 ![Animal_YOLO](https://user-images.githubusercontent.com/26719418/96286740-b4098a80-0f95-11eb-91c6-20d051fc124d.jpg)
