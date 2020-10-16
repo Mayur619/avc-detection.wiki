@@ -9,6 +9,8 @@
 * Virtual testing device : Nexus 6P <br/>
 * Physical testing device : OnePlus 7 Pro <br/>
 * On-device Model Inference  : [Tensorflow Lite](https://www.tensorflow.org/lite/)  <br/>
+* Training requirements : Tensorflow 2.0 <br/>
+* Development Tool : Anaconda <br/>
 
 # Section 3: Algorithms
 ## Section 3.1: Overview
