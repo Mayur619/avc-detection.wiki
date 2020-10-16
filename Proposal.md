@@ -32,16 +32,16 @@ The algorithm that we are proposing for collision detection follows a two-phase 
 ![Overview](https://user-images.githubusercontent.com/25664250/96076428-2b3e0200-0e62-11eb-91f2-1edcf1004e8c.jpeg)
 
 ## Section 3.2: Object detection framework
-##### YOLO:
+#### **YOLO**:
 YOLO defines the object detection problem as a regression problem and proposes to spatially separate the bounding boxes and the associated class probabilities. Using a single convolutional neural network, YOLO predicts the class and class probabilities directly from full images in one evaluation. YOLO base network runs at 45 fps with no batch processing on a GPU, hence rendering it more suitable for real-time applications using CNNs. YOLO outperforms the Fast R-CNN; it makes less than half the number of background errors. YOLO is quite applicable to new and unexpected inputs due to its highly generalizable representation of the object. However, the tradeoff in YOLO is that of speed versus accuracy: good speed is achieved by lowering the accuracy levels.
 
-##### MobileNet-SSD
+#### **MobileNet-SSD**
 
-*Single Shot Multibox Detector (SSD)* is based upon the use of the feed-forward convolutional neural networks for generating bounding boxes of different fixed-size and then providing scores on the basis of the presence of object class instances in the bounding boxes. The SSD network consists of VGG16 as a base network that is used for high-quality image classification, followed by an auxiliary structure for the purpose of detection. The key features of the auxiliary structure are Multi-scale feature map for detection, Convolutional predictors for detection, Default box, and aspect ratio.
+***Single Shot Multibox Detector (SSD)*** is based upon the use of the feed-forward convolutional neural networks for generating bounding boxes of different fixed-size and then providing scores on the basis of the presence of object class instances in the bounding boxes. The SSD network consists of VGG16 as a base network that is used for high-quality image classification, followed by an auxiliary structure for the purpose of detection. The key features of the auxiliary structure are Multi-scale feature map for detection, Convolutional predictors for detection, Default box, and aspect ratio.
 
-*MobileNets* models are used for various mobile and embedded vision applications. The model is based on depth-wise separable convolutions. The depth-wise separable convolutions perform factorization over standard convolution to divide them into depth-wise convolutions and a 1 × 1 point-wise convolution. The depth-wise convolution applies a single filter to each input channel, while the point-wise convolution consisting of a 1 × 1 convolution combines the output of the depth-wise convolution.
+***MobileNets*** models are used for various mobile and embedded vision applications. The model is based on depth-wise separable convolutions. The depth-wise separable convolutions perform factorization over standard convolution to divide them into depth-wise convolutions and a 1 × 1 point-wise convolution. The depth-wise convolution applies a single filter to each input channel, while the point-wise convolution consisting of a 1 × 1 convolution combines the output of the depth-wise convolution.
 
-*MobileNet-SSD*, in this Object Detection Framework, the SSD and MobileNet are combined to provide better real-time object detection. In
+***MobileNet-SSD***, in this Object Detection Framework, the SSD and MobileNet are combined to provide better real-time object detection. In
 this framework, the VGG16 based network is replaced with a fast and accurate MobileNet base network. The MobileNet-SSD is initially trained on the COCO dataset and then fine-tuned on the VOC0712 dataset to achieve an accuracy of 72.7 mAP.
 
 ## Section 3.3: Intermediate image generation
@@ -70,7 +70,7 @@ In this phase, we are essentially combining the output of Object detection and P
 
 ## Section 4.1: Sign In Page
 
-![](https://user-images.githubusercontent.com/38041438/96207134-50dd1100-0f1f-11eb-9d70-160259116eac.jpg)
+![](https://user-images.githubusercontent.com/38041438/96****207134-50dd1100-0f1f-11eb-9d70-160259116eac.jpg)
 
 ## Section 4.2: Initial Page
 
