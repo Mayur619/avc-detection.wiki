@@ -33,4 +33,4 @@ In this phase, we are essentially combining the output of Object detection and P
 
 ## Sign In Page
 
-!(https://user-images.githubusercontent.com/38041438/96207134-50dd1100-0f1f-11eb-9d70-160259116eac.jpg)
+![](https://user-images.githubusercontent.com/38041438/96207134-50dd1100-0f1f-11eb-9d70-160259116eac.jpg)
