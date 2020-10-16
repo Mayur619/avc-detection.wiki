@@ -37,8 +37,8 @@ In this phase, we are essentially combining the output of Object detection and P
 
 ## Section 4.2: Initial Page
 
-![](https://user-images.githubusercontent.com/38041438/96207134-50dd1100-0f1f-11eb-9d70-160259116eac.jpg)
+![](https://user-images.githubusercontent.com/38041438/96207373-eed0db80-0f1f-11eb-9b29-1237e3a08f87.jpg)
 
 ## Section 4.3: Camera Interface
 
-![](https://user-images.githubusercontent.com/38041438/96207134-50dd1100-0f1f-11eb-9d70-160259116eac.jpg)
+![](https://user-images.githubusercontent.com/38041438/96207412-0ad47d00-0f20-11eb-9b09-27e7f7907f8e.jpg)
