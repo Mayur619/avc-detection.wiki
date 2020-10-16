@@ -1,4 +1,4 @@
-#Animal-Vehicle collision detection with path projection
+# Animal-Vehicle collision detection with path projection
 
 # Section 1: Goal Statement
 
