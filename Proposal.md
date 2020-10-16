@@ -2,12 +2,12 @@
 
 # Section 2: Development requirements
 
-Target SDK Version : API 29
+Target SDK Version : API 29 <br/>
 Min SDK Version : API 23 <br/>
 Android : 6.0+ <br/>
-OpenCV : 3.43 </br>
-Virtual testing device : Nexus 6P </br>
-Physical testing device : OnePlus 7 Pro </br>
+OpenCV : 3.43 <br/>
+Virtual testing device : Nexus 6P <br/>
+Physical testing device : OnePlus 7 Pro <br/>
 
 # Section 3: Algorithms
 ## Section 3.1: Overview
