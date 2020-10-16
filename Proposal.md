@@ -37,7 +37,7 @@ YOLO defines the object detection problem as a regression problem and proposes t
 
 We are going to use the YOLO object detection technique in our project. It will able to detect medium and large size objects in the frame. Below image is the output of the YOLO technique.
 
-![Animal_YOLO](https://user-images.githubusercontent.com/26719418/96286740-b4098a80-0f95-11eb-91c6-20d051fc124d.jpg)
+![yolo_](https://user-images.githubusercontent.com/26719418/96288497-617d9d80-0f98-11eb-9aa5-a3f33361f3cf.png)
 
 
 
