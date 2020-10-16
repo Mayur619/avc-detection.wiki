@@ -1,5 +1,11 @@
-# Section 1: Goal Statement
+#Animal-Vehicle collision detection with path projection
 
+# Section 1: Goal Statement
+We propose to build an Android Application using computer vision and deep learning algorithms to predict animal-vehicle collision. 
+
+The App will use the mobile phones camera to capture the image of an animal on the sidewalk or anyplace with an approaching vehicle and will show the probability of animal-vehicle collision. The main objective of the model will be to first recognize the animal in the image and try to project the path where it is headed. If their path collides with the path of vehicle, there is a collision. In that case, path projections and collision can be highlighted to warn the driver to slow down and avoid collision.
+
+We will be considering a select class of animals for training the model. We will use object detection algorithms such as SSD or YOLO to first identify the animal in the image and then use the path projection algorithm to project the path of animal.
 # Section 2: Development requirements
 
 * Target SDK Version : API 29 <br/>
