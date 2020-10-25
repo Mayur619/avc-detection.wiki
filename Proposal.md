@@ -18,7 +18,7 @@ Input to the System will be an image taken from the app using the phone camera(c
 A typical output would be the a bounding box around the animal, animal name, its projected path, and the probability of collision with the vehicle. 
 
 
-![output](https://user-images.githubusercontent.com/38041438/97117262-c08d9180-16bf-11eb-994b-3293736ef6e6.jpg)
+![output](https://user-images.githubusercontent.com/38041438/97117440-ff701700-16c0-11eb-924b-0cd976a1ecca.jpg)
 
 # Section 2: Development requirements
 
