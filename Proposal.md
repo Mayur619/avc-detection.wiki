@@ -76,7 +76,7 @@ In this phase, we are essentially combining the output of Object detection and P
 
 ## Section 4.1: Sign In Page
 
-![](https://user-images.githubusercontent.com/38041438/96****207134-50dd1100-0f1f-11eb-9d70-160259116eac.jpg)
+![GUI_1](https://user-images.githubusercontent.com/38041438/97117425-e9faed00-16c0-11eb-9acc-48f32066a4b0.jpg)
 
 ## Section 4.2: Initial Page
 
