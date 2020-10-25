@@ -84,4 +84,4 @@ In this phase, we are essentially combining the output of Object detection and P
 
 ## Section 4.3: Camera Interface
 
-![](https://user-images.githubusercontent.com/38041438/96207412-0ad47d00-0f20-11eb-9b09-27e7f7907f8e.jpg)
+![GUI_3](https://user-images.githubusercontent.com/38041438/97117407-d3ed2c80-16c0-11eb-9554-97b0326a89fc.jpg)
