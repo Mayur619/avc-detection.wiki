@@ -8,6 +8,7 @@ The App will use the mobile phones camera to capture the image of an animal on t
 
 We will be considering a select class of animals for training the model. We will use object detection algorithms such as SSD or YOLO to first identify the animal in the image and then use the path projection algorithm to project the path of animal.
 
+
 ## Section 1.1 INPUT
 Input to the System will be an image taken from the app using the phone camera(could be mounted on the vehicle dashboard). We consider the well lit photos and the image should not be blurry.
 
@@ -15,7 +16,8 @@ Input to the System will be an image taken from the app using the phone camera(c
 ![deer_on_road](https://user-images.githubusercontent.com/38041438/97117254-a3f15980-16bf-11eb-9ddb-257b21ec9135.jpg)
 
 ## Section 1.2 Output
-A typical output would be the a bounding box around the animal, animal name, its projected path, and the probability of collision with the vehicle. 
+A typical output would be the a bounding box around the animal, animal name, its projected path, and the probability of collision with the vehicle.
+ 
 
 
 ![output](https://user-images.githubusercontent.com/38041438/97117440-ff701700-16c0-11eb-924b-0cd976a1ecca.jpg)
@@ -32,9 +34,16 @@ A typical output would be the a bounding box around the animal, animal name, its
 * Training requirements : Tensorflow 2.0 <br/>
 * Development Tool : Anaconda <br/>
 
+Furthermore, following are the required dependencies for android application:-
+
+implementation('org.tensorflow:tensorflow-lite:0.0.0-nightly')
+
+implementation('org.tensorflow:tensorflow-lite-support:0.0.0-nightly')
+
+
 # Section 3: Algorithms
 ## Section 3.1: Overview
-The algorithm that we are proposing for collision detection follows a two-phase approach. First being animal recognition with object detection framework which is followed by second component which is path projection. The image is either fetched by camera or any external source (from filesystem). Following image illustrates overview of all the main components of proposed system. We plan to resize input image to the resolution of 512 X 512 since it is a native resolution accepted by YOLO V3
+The algorithm that we are proposing for collision detection follows a two-phase approach. First being animal recognition with object detection framework which is followed by second component which is path projection. The image is either fetched by camera or any external source (from filesystem). Following image illustrates overview of all the main components of proposed system. We plan to resize input image to the resolution of 512 X 512 since it is a native resolution accepted by YOLO V3. The model will not work when multiple animals are present in a single image.
 ![Overview](https://user-images.githubusercontent.com/25664250/96076428-2b3e0200-0e62-11eb-91f2-1edcf1004e8c.jpeg)
 
 ## Section 3.2: Object detection framework
@@ -48,29 +57,59 @@ We are going to use the YOLO object detection technique in our project. It will 
 
 
 ## Section 3.3: Intermediate image generation
-As per the [x-coordinate, y-coordinate, height, width] estimated by object detection framework, bounding box will be drawn on the image with the help of OpenCV. Furthermore, on the top of bounding box, we will have a label predicting species of animal. Furthermore, these bounding box coordinates will be used by path projection algorithm to estimate orientation and reward map for the object.
+As per the [x-coordinate, y-coordinate, height, width] estimated by object detection framework, bounding box will be drawn on the image with the help of OpenCV. Furthermore, on the top of bounding box, we will have a label predicting species of animal. This only constitues the identification of animal. Separated CNN model will be used for path projection.
 
 ## Section 3.4:Path projection
-Path projection algorithm takes the immediate image and passes it on to Spatial Matching Network(SMN) and Estimation Orientation Network(EON). SMN predicts  reward map which essentially signifies and indicates reachable areas for the object of interest and EON estimates the orientation of the object to predict all path in that direction. The backbone model used by both of these networks will be [AlexNet](https://en.wikipedia.org/wiki/AlexNet).  Following image indicates the expected output for path projection.
+To project path of the animals, we will be using normalized co-ordinates. Given an image, the CNN model will be used to predict orientation as well as normalized co-ordinates of the path. The path is predicted from the front legs of the animal. Normalized co-ordinates help in deciding angle of path.
+
+The output of model will be 3-dimensional vector:
+
+_[orientation, normalized_x, normalized_y]_
+
+Orientation will be a vector of one-hot encoded values. Therefore, prediction of orientation is modelled as classification problem. Moreover, normalized_x and normalized_y can be considered as another output of the same network and it is modelled as regression problem. As we have multiple outputs of the same network, functional API would be better choice than Sequential API.
+
+We plan to use transfer learning (Either EfficientNet or MobileNet) with Keras functional API for training the model.
+
+### Dataset
+We were not able to find any ready to use dataset. We are collecting images of animals on road. Furthermore, we have created a tool to annotate direction and point for prediction of path [[1]](https://github.com/Mayur619/point_tool). 
+
+Following are the classes of animals which we are considering:
+1. Dog
+2. Cow
+3. Deer
+4. Pig
+
+After annotating all the images, we will have output as shown below in the screenshot:-
+![](https://user-images.githubusercontent.com/25664250/97122300-25f27a00-16e2-11eb-9f16-9abc82e5d717.png)
+
+Orientation values are mapped as follows:
+
+0 -> left
+
+1 -> right
+
+2 -> far
+
+3 -> near
 
 
-Reference: [Deep Learning Driven Visual Path Prediction from a Single Image](https://arxiv.org/pdf/1601.07265.pdf)
+Preprocessing steps include, conversion to grayscale and resizing to 512 X 512. Data augmentation techniques such as zooming in and out, rotation can be used. In the case where rotation is used, we need to invert orientation and normalized co-ordinates as:
 
-![](https://user-images.githubusercontent.com/25664250/96183663-0d1ce400-0eec-11eb-89b8-d88770c7e6bf.jpg)
+_normalized_x = 1 - normalized_x_
 
-
-We plan to leverage and modify following two datasets by manually augmenting necessary paths to it.
-
-1. [Kit-ipf-Software and Datasets](http://www.ipf.kit.edu/english/code.php) 
-2. [Trajectory forecasting benchmark dataset](http://trajnet.stanford.edu/)
-
-
-We might expect reduced performance in terms of accuracy as these datasets belong to pedestrian path projection whereas we are trying to adapt them for animal trajectory projection. Only the most probable n paths for the animal will be projected on the image because if we project more paths, it might be unclear as there might be multiple overlapping and intersecting paths. For that matter, we are still considering the transformer neural network for trajectory projection in case where the dataset can not be modified to be used by SMN and EON.
-
-
+_normalized_y = 1 - normalized_y_
 
 ## Section 3.5: Visualization
-In this phase, we are essentially combining the output of Object detection and Path projection to visualize it on the top of input image. Bounding box coordinates from object detection are normalized and need to be scaled relative to the height and width of the image. Scaled co-ordinates are plotted on the image with [OpenCV Toolkit](https://docs.opencv.org/2.4/doc/tutorials/introduction/android_binary_package/android_dev_intro.html). ImageProc class of the OpenCV toolkit is really helpful here in performing some of the essential image transformation operations such as resizing with resize() and drawing bounding boxes with boundingRect(). This is accomplished with the help of the Canvas object which renders OverlayView. Furthermore, path projection will be indicated with either a set of points with fitLine() or a curve moving from the object of interest towards the targeted point in the image with polylines() method. 
+Before plotting anything on the image, normalized co-ordinates needs to be scaled up with following formula:
+
+_x = normalized_x * width_
+
+_y = normalized_y * height_
+
+In this phase, we are essentially combining the output of Object detection and Path projection to visualize it on the top of input image. Scaled co-ordinates are plotted on the image with [OpenCV Toolkit](https://docs.opencv.org/2.4/doc/tutorials/introduction/android_binary_package/android_dev_intro.html). ImageProc class of the OpenCV toolkit is really helpful here in performing some of the essential image transformation operations such as resizing with resize() and drawing bounding boxes with boundingRect(). This is accomplished with the help of the Canvas object which renders OverlayView. Furthermore, path projection will be indicated by drawing line from one of corners of bounding box to targeted point in the image with line() method. Corner of bounding box from which we need to start drawing line is decided depending upon orientation and co-ordinates
+
+For example,
+If direction is left then we will draw line from bottom left corner of the bounding box to predicted co-ordinates.
 
 # Section 4: GUI Interface
 
@@ -85,3 +124,8 @@ In this phase, we are essentially combining the output of Object detection and P
 ## Section 4.3: Camera Interface
 
 ![GUI_3](https://user-images.githubusercontent.com/38041438/97117407-d3ed2c80-16c0-11eb-9554-97b0326a89fc.jpg)
+
+
+# References
+1. https://github.com/Mayur619/point_tool
+2. Goswami M., Prem Prakash V., Goswami D. (2019) Animal-Vehicle Collision Mitigation Using Deep Learning in Driver Assistance Systems. In: Singh M., Gupta P., Tyagi V., Flusser J., Ören T., Kashyap R. (eds) Advances in Computing and Data Sciences. ICACDS 2019. Communications in Computer and Information Science, vol 1045. Springer, Singapore. https://doi.org/10.1007/978-981-13-9939-8_26
