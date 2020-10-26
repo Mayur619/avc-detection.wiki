@@ -10,13 +10,13 @@ We will be considering a select class of animals for training the model. We will
 
 
 ## Section 1.1 INPUT
-Input to the System will be an image taken from the app using the phone camera(could be mounted on the vehicle dashboard). We consider the well lit photos and the image should not be blurry.
+Input to the System will be an image taken from the app using the phone camera(could be mounted on the vehicle dashboard). We consider the well-lit photos and the image should not be blurry. 
 
 
 ![deer_on_road](https://user-images.githubusercontent.com/38041438/97117254-a3f15980-16bf-11eb-9ddb-257b21ec9135.jpg)
 
 ## Section 1.2 Output
-A typical output would be the a bounding box around the animal, animal name, its projected path, and the probability of collision with the vehicle.
+A typical output would be a bounding box around the animal, animal name and its projected path.
  
 
 
