@@ -4,19 +4,19 @@
 
 We propose to build an Android Application using computer vision and deep learning algorithms to predict animal-vehicle collision. 
 
-The App will use the mobile phones camera to capture the image of an animal on the sidewalk or anyplace with an approaching vehicle and will show the probability of animal-vehicle collision. The main objective of the model will be to first recognize the animal in the image and try to project the path where it is headed. If their path collides with the path of vehicle, there is a collision. In that case, path projections and collision can be highlighted to warn the driver to slow down and avoid collision.
+The App will use the mobile phone or any camera mounted on a vehicle to take images on the road. The images will be processed per frame to detect any animal on road and will show the probability of animal-vehicle collision. The main objective of the model will be to first recognize the animal in the image and try to project the path where it is headed. If their path collides with the path of vehicle, there is a collision. In that case, path projections and collision can be highlighted to warn the driver to slow down and avoid collision. 
 
-We will be considering a select class of animals for training the model. We will use object detection algorithms such as SSD or YOLO to first identify the animal in the image and then use the path projection algorithm to project the path of animal.
+We will be considering four classes of animals namely dogs, cows, deer and pigs for training the model. Our model will also have the assumption of a single animal in the image. We will use object detection algorithms such as SSD or YOLO to first identify the animal in the image and then use the path projection algorithm to project the path of animal.
 
 
 ## Section 1.1 INPUT
-Input to the System will be an image taken from the app using the phone camera(could be mounted on the vehicle dashboard). We consider the well-lit photos and the image should not be blurry. 
+Input to the System will be an image taken from the app using the phone or any camera mounted on the vehicle dashboard. We consider the photos images taken in daylight. 
 
 
 ![deer_on_road](https://user-images.githubusercontent.com/38041438/97117254-a3f15980-16bf-11eb-9ddb-257b21ec9135.jpg)
 
 ## Section 1.2 Output
-A typical output would be a bounding box around the animal, animal name and its projected path.
+A typical output would be a bounding box around the animal, animal name and its projected path shown by arrow in a particular direction.
  
 
 
