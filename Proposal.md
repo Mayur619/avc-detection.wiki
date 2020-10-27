@@ -6,7 +6,7 @@ We propose to build an Android Application using computer vision and deep learni
 
 The App will use the mobile phone or any camera mounted on a vehicle to take images on the road. The images will be processed per frame to detect any animal on road and will show the probability of animal-vehicle collision. The main objective of the model will be to first recognize the animal in the image and try to project the path where it is headed. If their path collides with the path of vehicle, there is a collision. In that case, path projections and the probability of collision can be highlighted to warn the driver to slow down and avoid collision. 
 
-We will be considering four classes of animals namely dog, cow, deer and pig for training the model. Our model will also have the assumption of a single animal in the image. We will use object detection algorithms such as SSD or YOLO to first identify the animal in the image and then use the path projection algorithm to project the path of animal.
+We will be considering four classes of animals namely dog, cow, deer and pig for training the model. Our model will also have the assumption of a single animal in the image. In order to create leveled images for training we will be using a tool called "point_tool"(https://github.com/Mayur619/point_tool). We will use object detection algorithms such as SSD or YOLO to first identify the animal in the image and then use the path projection algorithm to project the path of animal.
 
 
 ## Section 1.1 INPUT
