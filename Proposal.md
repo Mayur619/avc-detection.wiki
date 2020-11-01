@@ -19,8 +19,8 @@ Input to the System will be an image taken from the app using the phone or any c
 A typical output would be a bounding box around the animal, animal name and its projected path shown by arrow in a particular direction.
  
 
+![output](https://user-images.githubusercontent.com/38041438/97117440-ff701700-16c0-11eb-924b-0cd976a1ecca.jpg)
 
-![output](https://user-images.githubusercontent.com/25664250/97812590-179ee380-1c37-11eb-807a-de5093915c5e.png)
 
 # Section 2: Development requirements
 
@@ -44,7 +44,7 @@ implementation('org.tensorflow:tensorflow-lite-support:0.0.0-nightly')
 # Section 3: Algorithms
 ## Section 3.1: Overview
 The algorithm that we are proposing for collision detection follows a two-phase approach. First being animal recognition with object detection framework which is followed by second component which is path projection. The image is either fetched by camera or any external source (from filesystem). Following image illustrates overview of all the main components of proposed system. We plan to resize input image to the resolution of 512 X 512 since it is a native resolution accepted by YOLO V3. The model will not work when multiple animals are present in a single image.
-![Overview](https://user-images.githubusercontent.com/25664250/96076428-2b3e0200-0e62-11eb-91f2-1edcf1004e8c.jpeg)
+![output](https://user-images.githubusercontent.com/25664250/97812590-179ee380-1c37-11eb-807a-de5093915c5e.png)
 
 ## Section 3.2: Object detection framework
 #### **YOLO**:
