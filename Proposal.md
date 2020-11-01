@@ -20,7 +20,7 @@ A typical output would be a bounding box around the animal, animal name and its 
  
 
 
-![output](https://user-images.githubusercontent.com/38041438/97117440-ff701700-16c0-11eb-924b-0cd976a1ecca.jpg)
+![output](https://user-images.githubusercontent.com/25664250/97812590-179ee380-1c37-11eb-807a-de5093915c5e.png)
 
 # Section 2: Development requirements
 
@@ -60,7 +60,7 @@ We are going to use the YOLO object detection technique in our project. It will 
 As per the [x-coordinate, y-coordinate, height, width] estimated by object detection framework, bounding box will be drawn on the image with the help of OpenCV. Furthermore, on the top of bounding box, we will have a label predicting species of animal. This only constitues the identification of animal. Separated CNN model will be used for path projection.
 
 ## Section 3.4:Path projection
-To project path of the animals, we will be using normalized co-ordinates. Given an image, the CNN model will be used to predict orientation as well as normalized co-ordinates of the path. The path is predicted from the front legs of the animal. Normalized co-ordinates help in deciding angle of path.
+To project path of the animals, we will be using normalized co-ordinates. Given an image, bounding box and label, the CNN model will be used to predict orientation as well as normalized co-ordinates of the path. The path is predicted from the front legs of the animal. Normalized co-ordinates help in deciding angle of path.
 
 The output of model will be 3-dimensional vector:
 
@@ -76,8 +76,7 @@ We were not able to find any ready to use dataset. We are collecting images of a
 Following are the classes of animals which we are considering:
 1. Dog
 2. Cow
-3. Deer
-4. Pig
+3. Bear
 
 After annotating all the images, we will have output as shown below in the screenshot:-
 ![](https://user-images.githubusercontent.com/25664250/97122300-25f27a00-16e2-11eb-9f16-9abc82e5d717.png)
